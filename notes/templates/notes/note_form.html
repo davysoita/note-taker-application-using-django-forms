@@ -1,0 +1,9 @@
+<h1>{% if form.instance.pk %}Edit Note{% else %}New Note{% endif %}</h1>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Save</button>
+    <a href="{% url 'note_list' %}">
+        <button type="button">Cancel</button>
+    </a>
+</form>
